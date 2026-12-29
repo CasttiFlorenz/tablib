@@ -250,21 +250,19 @@ The ``import_set()`` method also supports a ``skip_lines`` parameter that you
 can set to a number of lines that should be skipped before starting to read
 data.
 
-The ``export_set()`` method supports a ``column_width`` parameter. Depending
-on the value passed, the column width will be set accordingly. It can be
-either ``None``, an integer, or default "adaptive". If "adaptive" is passed,
-the column width will be unique and will be calculated based on values' length.
-For example::
+The default XLSX column widths depend on what you export. A ``Dataset``
+uses adaptive widths, while a ``Databook`` leaves the worksheet widths at
+their defaults. To keep adaptive widths when moving a dataset into a
+workbook, pass ``column_width='adaptive'`` explicitly::
 
-    data = tablib.Dataset()
-    data.export('xlsx', column_width='adaptive')
+    data = tablib.Dataset(['Paris'], headers=['City'])
+    book = tablib.Databook([data])
+    book.export('xlsx', column_width='adaptive')
 
-This works with ``Databook`` as well::
-
-    data = tablib.Databook()
-    data.export('xlsx', column_width='adaptive')
-
-The adaptive width will be calculated for each sheet in the databook.
+Adaptive sizing uses the length of the longest value in each column,
+including the header. Each sheet is sized independently. For either export,
+pass an integer such as ``column_width=20`` to give all columns the same
+width, or ``column_width=None`` to leave the worksheet widths unchanged.
 
 .. versionchanged:: 3.8.0
     The ``column_width`` parameter for ``export_set()`` was added.
